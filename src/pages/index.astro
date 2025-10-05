@@ -1,11 +1,104 @@
 ---
 import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
+import ReactHello from '../components/ReactHello';
+import VueHello from '../components/VueHello.vue';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+// Fetch data from our Express API
+const response = await fetch('http://localhost:3000/api/hello');
+const data = await response.json();
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Astro + Express + React + Vue</title>
+    <style>
+      :root {
+        font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+        line-height: 1.5;
+        font-weight: 400;
+        color: #213547;
+        background-color: #ffffff;
+      }
+      
+      body {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 2rem;
+      }
+      
+      h1 {
+        color: #2c3e50;
+        margin-bottom: 2rem;
+      }
+      
+      .container {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+      }
+      
+      .component-section {
+        padding: 1.5rem;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+      
+      .astro-section {
+        background-color: #f8f9fa;
+        border: 1px solid #e9ecef;
+      }
+      
+      .react-section {
+        background-color: #f0f9ff;
+        border: 1px solid #bae6fd;
+      }
+      
+      .vue-section {
+        background-color: #f0fdf4;
+        border: 1px solid #bbf7d0;
+      }
+      
+      button {
+        margin-top: 0.5rem;
+        padding: 0.5rem 1rem;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: 500;
+        transition: background-color 0.2s;
+      }
+      
+      .btn-primary {
+        background-color: #4f46e5;
+        color: white;
+      }
+      
+      .btn-primary:hover {
+        background-color: #4338ca;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Welcome to Astro + Express + React + Vue</h1>
+      
+      <div class="component-section astro-section">
+        <h2>Astro Component</h2>
+        <p>Message from Express API: <strong>{data.message}</strong></p>
+        <button class="btn-primary" onclick="alert('Hello from Astro!')">Click Me</button>
+      </div>
+      
+      <div class="component-section react-section">
+        <ReactHello client:load />
+      </div>
+      
+      <div class="component-section vue-section">
+        <VueHello client:load />
+      </div>
+    </div>
+  </body>
+</html>
